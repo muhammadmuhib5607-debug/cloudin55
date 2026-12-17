@@ -5,13 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cloudin55 — Your personal cloud</title>
 <meta name="description" content="Cloudin55 — upload, organise, preview and share files of any type and size, from any device.">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M20 44a9 9 0 1 1 1.6-17.8A12 12 0 0 1 45 30a8 8 0 0 1-1 14z' fill='white'/%3E%3C/svg%3E">
 <script>
   (function () {
     var saved = localStorage.getItem('cloudin55_theme');
     var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     document.documentElement.dataset.theme = theme;
+    if (localStorage.getItem('cloudin55_density') === 'compact') {
+      document.documentElement.dataset.density = 'compact';
+    }
   })();
 </script>
 </head>
@@ -51,6 +54,19 @@
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4m0 4h.01"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.3l-5.8 3-1.1-6.4L.4 9.3l6.5-.9z" transform="translate(0.6 0)"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.5h.01"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/></symbol>
+    <symbol id="i-density" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16M4 10h16M4 15h16M4 20h16"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
   </defs>
 </svg>
 
@@ -66,7 +82,7 @@
       split into smart chunks behind the scenes and stream back as one seamless file.</p>
     <ul class="hero-features">
       <li><span class="hf-icon"><svg><use href="#i-layers"/></svg></span>
-        <div><strong>Large files, no problem</strong><span>Chunked uploads with progress, speed and resume-safe retries.</span></div></li>
+        <div><strong>Large files, no problem</strong><span>Parallel chunked uploads with progress, speed, pause and resume.</span></div></li>
       <li><span class="hf-icon"><svg><use href="#i-play"/></svg></span>
         <div><strong>Instant preview &amp; streaming</strong><span>Watch video, listen to audio and view documents in the browser.</span></div></li>
       <li><span class="hf-icon"><svg><use href="#i-shield"/></svg></span>
@@ -108,7 +124,7 @@
       </form>
       <p class="auth-note">
         <svg><use href="#i-zap"/></svg>
-        Any file type, any size — large files upload in chunks automatically.
+        Any file type, any size — large files upload in parallel chunks automatically.
       </p>
     </div>
   </div>
@@ -121,28 +137,41 @@
       <span class="brand-mark"><svg><use href="#i-cloud"/></svg></span>
       <span class="brand-name">Cloudin<em>55</em></span>
     </div>
-    <button id="uploadBtn" class="btn btn-primary btn-lg btn-block">
+    <button id="uploadBtn" class="btn btn-primary btn-lg btn-block" type="button">
       <svg><use href="#i-upload"/></svg> Upload files
     </button>
     <input id="fileInput" type="file" multiple hidden aria-label="Choose files to upload">
-    <p class="upload-hint">Drag &amp; drop or paste files anywhere</p>
+    <p class="upload-hint">Drag &amp; drop or paste files anywhere · <kbd>U</kbd> to upload</p>
 
     <nav class="nav" aria-label="Views">
-      <button class="nav-item active" data-view="all"><svg><use href="#i-grid"/></svg>All files</button>
-      <button class="nav-item" data-view="images"><svg><use href="#i-image"/></svg>Images</button>
-      <button class="nav-item" data-view="videos"><svg><use href="#i-video"/></svg>Videos</button>
-      <button class="nav-item" data-view="audio"><svg><use href="#i-audio"/></svg>Audio</button>
-      <button class="nav-item" data-view="documents"><svg><use href="#i-doc"/></svg>Documents</button>
-      <button class="nav-item" data-view="trash"><svg><use href="#i-trash"/></svg>Trash
+      <button class="nav-item active" data-view="all" type="button"><svg><use href="#i-grid"/></svg>All files</button>
+      <button class="nav-item" data-view="recent" type="button"><svg><use href="#i-clock"/></svg>Recent</button>
+      <button class="nav-item" data-view="starred" type="button"><svg><use href="#i-star"/></svg>Starred
+        <span id="starredBadge" class="nav-badge nav-badge-soft hidden"></span></button>
+      <button class="nav-item" data-view="shared" type="button"><svg><use href="#i-share"/></svg>Shared
+        <span id="sharedBadge" class="nav-badge nav-badge-soft hidden"></span></button>
+      <div class="nav-label" aria-hidden="true">By type</div>
+      <button class="nav-item" data-view="images" type="button"><svg><use href="#i-image"/></svg>Images</button>
+      <button class="nav-item" data-view="videos" type="button"><svg><use href="#i-video"/></svg>Videos</button>
+      <button class="nav-item" data-view="audio" type="button"><svg><use href="#i-audio"/></svg>Audio</button>
+      <button class="nav-item" data-view="documents" type="button"><svg><use href="#i-doc"/></svg>Documents</button>
+      <div class="nav-label" aria-hidden="true">More</div>
+      <button class="nav-item" data-view="activity" type="button"><svg><use href="#i-activity"/></svg>Activity</button>
+      <button class="nav-item" data-view="trash" type="button"><svg><use href="#i-trash"/></svg>Trash
         <span id="trashBadge" class="nav-badge hidden"></span></button>
     </nav>
 
     <div class="folders-head">
       <span>Folders</span>
-      <button id="newFolderBtn" class="icon-btn icon-btn-sm" type="button" title="New folder" aria-label="New folder">
+      <button id="newFolderBtn" class="icon-btn icon-btn-sm" type="button" title="New folder (N)" aria-label="New folder">
         <svg><use href="#i-plus"/></svg></button>
     </div>
-    <div id="folderList" class="folder-list"></div>
+    <div id="folderList" class="folder-list" role="tree" aria-label="Folder tree"></div>
+
+    <div class="breakdown-card" aria-label="Storage breakdown by type">
+      <div class="breakdown-head"><strong>Storage by type</strong></div>
+      <div id="typeBreakdown" class="type-breakdown"></div>
+    </div>
 
     <div class="storage-card">
       <div class="storage-ring-wrap">
@@ -160,8 +189,12 @@
     </div>
 
     <div class="user-box">
-      <div class="avatar" id="userAvatar" aria-hidden="true">?</div>
-      <div class="user-meta"><strong id="userName"></strong><span id="userEmail" class="muted small"></span></div>
+      <button id="profileBtn" class="user-main" type="button" title="Profile &amp; settings" aria-label="Open profile and settings">
+        <span class="avatar" id="userAvatar" aria-hidden="true">?</span>
+        <span class="user-meta"><strong id="userName"></strong><span id="userEmail" class="muted small"></span></span>
+      </button>
+      <button id="settingsBtn" class="icon-btn" type="button" title="Settings" aria-label="Settings">
+        <svg><use href="#i-settings"/></svg></button>
       <button id="themeBtn" class="icon-btn" type="button" title="Toggle dark / light" aria-label="Toggle dark / light theme">
         <svg class="icon-sun"><use href="#i-sun"/></svg><svg class="icon-moon"><use href="#i-moon"/></svg></button>
       <button id="logoutBtn" class="icon-btn" type="button" title="Log out" aria-label="Log out">
@@ -183,7 +216,7 @@
       <div class="topbar-actions">
         <label class="search-box">
           <svg><use href="#i-search"/></svg>
-          <input id="searchInput" type="search" placeholder="Search files…" aria-label="Search files">
+          <input id="searchInput" type="search" placeholder="Search files…  ( / )" aria-label="Search files">
         </label>
         <select id="sortSelect" class="select" title="Sort files" aria-label="Sort files">
           <option value="date-desc">Newest first</option>
@@ -194,17 +227,35 @@
           <option value="size-asc">Smallest first</option>
         </select>
         <div class="segmented" role="group" aria-label="Layout">
-          <button id="gridBtn" class="segmented-btn active" type="button" title="Grid view" aria-label="Grid view">
+          <button id="gridBtn" class="segmented-btn active" type="button" title="Grid view" aria-label="Grid view" aria-pressed="true">
             <svg><use href="#i-grid"/></svg></button>
-          <button id="listBtn" class="segmented-btn" type="button" title="List view" aria-label="List view">
+          <button id="listBtn" class="segmented-btn" type="button" title="List view" aria-label="List view" aria-pressed="false">
             <svg><use href="#i-list"/></svg></button>
         </div>
+        <button id="densityBtn" class="icon-btn density-btn" type="button" title="Toggle compact / comfortable density"
+                aria-label="Toggle compact density" aria-pressed="false">
+          <svg><use href="#i-density"/></svg></button>
+        <button id="shortcutsBtn" class="icon-btn" type="button" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">
+          <svg><use href="#i-keyboard"/></svg></button>
         <button id="mobileUploadBtn" class="btn btn-primary mobile-only" type="button">
           <svg><use href="#i-upload"/></svg> Upload</button>
+        <button id="mobileSettingsBtn" class="icon-btn mobile-only" type="button" title="Settings" aria-label="Settings">
+          <svg><use href="#i-settings"/></svg></button>
         <button id="mobileThemeBtn" class="icon-btn mobile-only" type="button" aria-label="Toggle dark / light theme">
           <svg class="icon-sun"><use href="#i-sun"/></svg><svg class="icon-moon"><use href="#i-moon"/></svg></button>
       </div>
     </header>
+
+    <div id="telegramBanner" class="banner banner-warn hidden" role="alert">
+      <svg><use href="#i-alert"/></svg>
+      <div class="banner-text">
+        <strong id="telegramBannerTitle">Storage connection problem</strong>
+        <span id="telegramBannerMsg"></span>
+        <span id="telegramBannerHint" class="banner-hint"></span>
+      </div>
+      <button id="telegramRecheckBtn" class="btn btn-sm" type="button">
+        <svg><use href="#i-refresh"/></svg> Recheck</button>
+    </div>
 
     <section class="stat-row" aria-label="Storage statistics">
       <article class="stat-card">
@@ -212,32 +263,48 @@
         <div><strong id="statFiles">—</strong><span>Files</span></div>
       </article>
       <article class="stat-card">
-        <span class="stat-icon tone-cyan"><svg><use href="#i-folder"/></svg></span>
-        <div><strong id="statFolders">—</strong><span>Folders</span></div>
-      </article>
-      <article class="stat-card">
-        <span class="stat-icon tone-violet"><svg><use href="#i-cloud"/></svg></span>
+        <span class="stat-icon tone-cyan"><svg><use href="#i-cloud"/></svg></span>
         <div><strong id="statUsed">—</strong><span>Storage used</span></div>
       </article>
       <article class="stat-card">
-        <span class="stat-icon tone-rose"><svg><use href="#i-trash"/></svg></span>
-        <div><strong id="statTrash">—</strong><span>In trash</span></div>
+        <span class="stat-icon tone-amber"><svg><use href="#i-star"/></svg></span>
+        <div><strong id="statStarred">—</strong><span>Starred</span></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon tone-violet"><svg><use href="#i-share"/></svg></span>
+        <div><strong id="statShared">—</strong><span>Shared links</span></div>
       </article>
     </section>
 
-    <div id="configBanner" class="banner banner-warn hidden" role="alert">
-      <svg><use href="#i-alert"/></svg>
-      <span>Storage is not configured on the server yet (Telegram environment variables are missing).
-        You can browse the app, but uploads will fail until the owner finishes setup — see the README.</span>
-    </div>
     <div id="trashBar" class="banner hidden">
       <span>Files in trash still count towards your storage.</span>
       <button id="emptyTrashBtn" class="btn btn-danger btn-sm" type="button">Empty trash</button>
     </div>
 
+    <nav id="breadcrumb" class="breadcrumb hidden" aria-label="Folder path"></nav>
+
+    <div id="selectionBar" class="selection-bar hidden" role="toolbar" aria-label="Selected files actions">
+      <strong id="selectionCount">0 selected</strong>
+      <div class="selection-actions">
+        <button class="btn btn-sm" type="button" data-sel="download"><svg><use href="#i-download"/></svg><span>Download</span></button>
+        <button class="btn btn-sm" type="button" data-sel="share"><svg><use href="#i-share"/></svg><span>Share</span></button>
+        <button class="btn btn-sm" type="button" data-sel="star"><svg><use href="#i-star"/></svg><span>Star</span></button>
+        <button class="btn btn-sm" type="button" data-sel="unstar"><svg><use href="#i-star"/></svg><span>Unstar</span></button>
+        <button class="btn btn-sm" type="button" data-sel="move"><svg><use href="#i-move"/></svg><span>Move</span></button>
+        <button class="btn btn-sm" type="button" data-sel="trash"><svg><use href="#i-trash"/></svg><span>Trash</span></button>
+        <button class="btn btn-sm hidden" type="button" data-sel="restore"><svg><use href="#i-restore"/></svg><span>Restore</span></button>
+        <button class="btn btn-sm btn-danger hidden" type="button" data-sel="delete"><svg><use href="#i-trash"/></svg><span>Delete forever</span></button>
+        <button class="icon-btn icon-btn-sm" type="button" data-sel="clear" title="Clear selection (Esc)" aria-label="Clear selection">
+          <svg><use href="#i-x"/></svg></button>
+      </div>
+    </div>
+
     <div id="fileArea" class="file-area">
       <div id="skeletonGrid" class="file-grid hidden" aria-hidden="true"></div>
       <div id="fileGrid" class="file-grid"></div>
+      <section id="activityView" class="activity-view hidden" aria-label="Recent activity">
+        <div id="activityList" class="activity-list"></div>
+      </section>
       <div id="emptyState" class="empty hidden">
         <div class="empty-art"><svg><use href="#i-cloud"/></svg></div>
         <h2 id="emptyTitle">No files here yet</h2>
@@ -249,11 +316,11 @@
   </main>
 
   <nav class="bottom-nav" aria-label="Mobile views">
-    <button class="bottom-item active" data-view="all"><svg><use href="#i-grid"/></svg><span>Files</span></button>
-    <button class="bottom-item" data-view="images"><svg><use href="#i-image"/></svg><span>Images</span></button>
-    <button class="bottom-item" data-view="videos"><svg><use href="#i-video"/></svg><span>Videos</span></button>
-    <button class="bottom-item" data-view="documents"><svg><use href="#i-doc"/></svg><span>Docs</span></button>
-    <button class="bottom-item" data-view="trash"><svg><use href="#i-trash"/></svg><span>Trash</span></button>
+    <button class="bottom-item active" data-view="all" type="button"><svg><use href="#i-grid"/></svg><span>Files</span></button>
+    <button class="bottom-item" data-view="recent" type="button"><svg><use href="#i-clock"/></svg><span>Recent</span></button>
+    <button class="bottom-item" data-view="starred" type="button"><svg><use href="#i-star"/></svg><span>Starred</span></button>
+    <button class="bottom-item" data-view="shared" type="button"><svg><use href="#i-share"/></svg><span>Shared</span></button>
+    <button class="bottom-item" id="moreBtn" type="button"><svg><use href="#i-dots"/></svg><span>More</span></button>
   </nav>
 </section>
 
@@ -261,7 +328,7 @@
   <div class="drop-overlay-card">
     <svg><use href="#i-upload"/></svg>
     <strong>Drop files to upload</strong>
-    <span>Any type, any size — large files upload in chunks</span>
+    <span>Any type, any size — large files upload in parallel chunks</span>
   </div>
 </div>
 
@@ -291,6 +358,8 @@
     </div>
     <div id="previewBody" class="preview-body"></div>
     <div class="modal-actions">
+      <button id="previewStar" class="btn" type="button"><svg><use href="#i-star"/></svg> Star</button>
+      <button id="previewDetails" class="btn" type="button"><svg><use href="#i-info"/></svg> Details</button>
       <button id="previewShare" class="btn" type="button"><svg><use href="#i-share"/></svg> Share</button>
       <a id="previewDownload" class="btn btn-primary" href="#"><svg><use href="#i-download"/></svg> Download</a>
     </div>
@@ -298,19 +367,105 @@
 </div>
 
 <!-- Share modal -->
-<div id="shareModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Share link">
+<div id="shareModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
   <div class="modal-card">
-    <div class="modal-head"><strong>Share link</strong>
+    <div class="modal-head">
+      <div class="modal-title-wrap"><strong id="shareTitle">Share link</strong>
+        <span id="shareFileName" class="muted small"></span></div>
       <button class="icon-btn" data-close="shareModal" type="button" aria-label="Close">
         <svg><use href="#i-x"/></svg></button></div>
     <p class="muted">Anyone with this link can download the full file. Revoke it any time.</p>
+    <p id="shareStatus" class="share-status muted small"></p>
     <div class="share-row">
-      <input id="shareUrl" type="text" readonly aria-label="Share URL">
-      <button id="copyShareBtn" class="btn btn-primary" type="button">Copy</button>
+      <input id="shareUrl" type="text" readonly aria-label="Share URL" placeholder="No link yet — create one below">
+      <button id="copyShareBtn" class="btn btn-primary" type="button"><svg><use href="#i-copy"/></svg> Copy</button>
     </div>
+    <label class="field share-expiry"><span>Link expiry</span>
+      <select id="shareExpiry" aria-label="Share link expiry">
+        <option value="">Never expires</option>
+        <option value="24">Expires in 24 hours</option>
+        <option value="168">Expires in 7 days</option>
+        <option value="720">Expires in 30 days</option>
+      </select>
+    </label>
     <div class="modal-actions">
-      <button id="revokeShareBtn" class="btn btn-danger" type="button">Revoke link</button>
+      <button id="revokeShareBtn" class="btn btn-danger hidden" type="button">Revoke link</button>
+      <button id="createShareBtn" class="btn btn-primary" type="button">Create link</button>
     </div>
+  </div>
+</div>
+
+<!-- File details modal -->
+<div id="detailsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title-wrap"><strong id="detailsTitle">File details</strong>
+        <span id="detailsName" class="muted small"></span></div>
+      <button class="icon-btn" data-close="detailsModal" type="button" aria-label="Close">
+        <svg><use href="#i-x"/></svg></button></div>
+    <dl id="detailsList" class="details-list"></dl>
+    <div class="modal-actions" id="detailsActions"></div>
+  </div>
+</div>
+
+<!-- Profile / settings modal -->
+<div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal-card modal-settings">
+    <div class="modal-head"><strong id="settingsTitle">Profile &amp; settings</strong>
+      <button class="icon-btn" data-close="settingsModal" type="button" aria-label="Close">
+        <svg><use href="#i-x"/></svg></button></div>
+
+    <div class="settings-profile">
+      <span class="avatar avatar-lg" id="settingsAvatar" aria-hidden="true">?</span>
+      <div><strong id="settingsName"></strong><span id="settingsEmail" class="muted small"></span></div>
+    </div>
+    <div id="settingsStats" class="settings-stats"></div>
+
+    <form id="profileForm" class="settings-section">
+      <h3><svg><use href="#i-user"/></svg> Display name</h3>
+      <label class="field"><span>Name</span>
+        <input id="profileName" type="text" autocomplete="name" required></label>
+      <button class="btn btn-primary" type="submit">Save name</button>
+    </form>
+
+    <form id="passwordForm" class="settings-section">
+      <h3><svg><use href="#i-lock"/></svg> Change password</h3>
+      <label class="field"><span>Current password</span>
+        <input id="currentPassword" type="password" autocomplete="current-password" required></label>
+      <label class="field"><span>New password</span>
+        <input id="newPassword" type="password" autocomplete="new-password" required minlength="6"
+               placeholder="At least 6 characters"></label>
+      <label class="field"><span>Confirm new password</span>
+        <input id="confirmPassword" type="password" autocomplete="new-password" required minlength="6"></label>
+      <button class="btn btn-primary" type="submit">Change password</button>
+    </form>
+
+    <div class="settings-section danger-zone">
+      <h3><svg><use href="#i-alert"/></svg> Danger zone</h3>
+      <p class="muted small">Deleting your account permanently removes your files, folders and share links.
+        This cannot be undone.</p>
+      <label class="field"><span>Enter your password to confirm</span>
+        <input id="deleteAccountPassword" type="password" autocomplete="current-password"></label>
+      <button id="deleteAccountBtn" class="btn btn-danger" type="button">Delete my account</button>
+    </div>
+  </div>
+</div>
+
+<!-- Shortcuts modal -->
+<div id="shortcutsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle">
+  <div class="modal-card">
+    <div class="modal-head"><strong id="shortcutsTitle">Keyboard shortcuts</strong>
+      <button class="icon-btn" data-close="shortcutsModal" type="button" aria-label="Close">
+        <svg><use href="#i-x"/></svg></button></div>
+    <ul class="shortcuts-list">
+      <li><span>Upload files</span><kbd>U</kbd></li>
+      <li><span>Search files</span><kbd>/</kbd></li>
+      <li><span>New folder</span><kbd>N</kbd></li>
+      <li><span>Select all visible files</span><span><kbd>Ctrl</kbd> + <kbd>A</kbd></span></li>
+      <li><span>Move selected to trash</span><kbd>Delete</kbd></li>
+      <li><span>Close dialog / clear selection</span><kbd>Esc</kbd></li>
+      <li><span>This help</span><kbd>?</kbd></li>
+    </ul>
   </div>
 </div>
 
@@ -328,8 +483,32 @@
   </div>
 </div>
 
+<!-- Confirm modal -->
+<div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal-card">
+    <div class="modal-head"><strong id="confirmTitle"></strong>
+      <button class="icon-btn" data-close="confirmModal" type="button" aria-label="Close">
+        <svg><use href="#i-x"/></svg></button></div>
+    <p id="confirmText" class="muted"></p>
+    <div class="modal-actions">
+      <button class="btn" data-close="confirmModal" type="button">Cancel</button>
+      <button id="confirmOk" class="btn btn-danger" type="button">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile more sheet -->
+<div id="moreModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="More options">
+  <div class="modal-card">
+    <div class="modal-head"><strong>More</strong>
+      <button class="icon-btn" data-close="moreModal" type="button" aria-label="Close">
+        <svg><use href="#i-x"/></svg></button></div>
+    <div class="more-list" id="moreList"></div>
+  </div>
+</div>
+
 <div id="contextMenu" class="context-menu hidden" role="menu"></div>
 <div id="toastStack" class="toast-stack" aria-live="polite"></div>
-<script src="/app.js"></script>
+<script src="/app.js?v=3"></script>
 </body>
 </html>

@@ -9,18 +9,31 @@ is effectively free. Each user gets their own account and only sees their own fi
 
 - Sign up / log in / log out (passwords hashed with scrypt, secure session cookies)
 - **Any file type, any size** (up to your storage quota, 2 GB by default)
-- **Chunked uploads**: large files are split into 19 MB chunks automatically, with a
-  queue showing per-file progress %, speed, ETA, chunk x/y, cancel and retry
+- **Fast parallel chunked uploads**: large files are split into 19 MB chunks and
+  uploaded 3 chunks at a time (2 files at once), with a queue showing per-file
+  progress %, speed, ETA, chunk x/y, pause / resume / cancel / retry. Interrupted
+  uploads resume from the chunks already received — even after a page reload
 - Drag & drop anywhere, paste-to-upload, multi-file queue
+- **Telegram health check**: the app verifies the bot token, channel and admin
+  rights (`GET /api/health/telegram`) and shows a clear warning with a fix hint
+  if storage is misconfigured, instead of failing uploads silently
 - Seamless download, preview and share links: chunks are reassembled on the fly and
   the user always gets **one whole file** — never parts
 - **HTTP Range streaming**, so large videos play and seek smoothly in the preview player
-- Folders (create / rename / delete / move files), search, sort, type filters
-- Grid and list views, file-type icons and thumbnails, context menus
+- **Nested folders** with breadcrumb navigation, search, sort, type filters
+- **Recent, Starred and Shared views**, star/unstar any file
+- **Multi-select** (checkbox, shift-click, long-press) with bulk download, share,
+  star, move, trash / restore and permanent delete
+- Grid and list views with density toggle, file-type icons and thumbnails,
+  context menus, file details panel
 - Preview images, video, audio, PDFs and text files in the browser
 - Rename, trash with restore / permanent delete / empty trash
-- Public share links per file, revocable any time
-- Storage usage ring, stat cards, per-user quota
+- Public share links per file with optional expiry (24 h / 7 d / 30 d),
+  copy-link button, revocable any time
+- Storage usage ring, stat cards, storage breakdown by file type, per-user quota
+- Profile settings: change name, change password, delete account
+- Activity log of uploads, downloads, shares and deletions
+- Keyboard shortcuts (U upload, / search, N new folder, ? help)
 - Fully responsive mobile layout with bottom navigation
 
 ## How large files work
