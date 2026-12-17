@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloudin55 — Your personal cloud</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+</head>
+<body>
+
+<!-- ===== Auth screen ===== -->
+<section id="authScreen" class="auth-screen">
+  <div class="auth-card">
+    <div class="logo">☁️ <span>Cloudin55</span></div>
+    <p class="tagline">Your files, safely stored in the cloud. Upload, organise, preview and share — from any device.</p>
+    <div class="auth-tabs">
+      <button id="tabLogin" class="auth-tab active" type="button">Log in</button>
+      <button id="tabSignup" class="auth-tab" type="button">Sign up</button>
+    </div>
+    <form id="authForm">
+      <label id="nameField" class="hidden">Name
+        <input id="authName" type="text" autocomplete="name" placeholder="Your name">
+      </label>
+      <label>Email
+        <input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com">
+      </label>
+      <label>Password
+        <input id="authPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters">
+      </label>
+      <p id="authError" class="error hidden"></p>
+      <button id="authSubmit" class="btn primary big" type="submit">Log in</button>
+    </form>
+    <p class="auth-note">Files up to 50 MB each (Telegram Bot API limit).</p>
+  </div>
+</section>
+
+<!-- ===== App screen ===== -->
+<section id="appScreen" class="app hidden">
+  <aside class="sidebar">
+    <div class="logo">☁️ <span>Cloudin55</span></div>
+    <button id="uploadBtn" class="btn primary big">⬆ Upload files</button>
+    <input id="fileInput" type="file" multiple hidden>
+    <nav class="nav">
+      <button class="nav-item active" data-view="all">🗂️ All files</button>
+      <button class="nav-item" data-view="images">🖼️ Images</button>
+      <button class="nav-item" data-view="videos">🎬 Videos</button>
+      <button class="nav-item" data-view="audio">🎵 Audio</button>
+      <button class="nav-item" data-view="documents">📄 Documents</button>
+      <button class="nav-item" data-view="trash">🗑️ Trash</button>
+    </nav>
+    <div class="folders-head">
+      <span>Folders</span>
+      <button id="newFolderBtn" class="icon-btn" title="New folder">＋</button>
+    </div>
+    <div id="folderList" class="folder-list"></div>
+    <div class="storage-box">
+      <div class="storage-label"><span>Storage</span><span id="storageText">—</span></div>
+      <div class="storage-bar"><div id="storageFill"></div></div>
+      <p id="storageMeta" class="muted small"></p>
+    </div>
+    <div class="user-box">
+      <div class="avatar" id="userAvatar">?</div>
+      <div class="user-meta"><strong id="userName"></strong><span id="userEmail" class="muted small"></span></div>
+      <button id="themeBtn" class="icon-btn" title="Toggle dark / light">🌙</button>
+      <button id="logoutBtn" class="icon-btn" title="Log out">⏻</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <h1 id="viewTitle">All files</h1>
+      <div class="topbar-actions">
+        <input id="searchInput" type="search" placeholder="🔍 Search files…">
+        <select id="sortSelect" title="Sort">
+          <option value="date-desc">Newest first</option>
+          <option value="date-asc">Oldest first</option>
+          <option value="name-asc">Name A–Z</option>
+          <option value="name-desc">Name Z–A</option>
+          <option value="size-desc">Largest first</option>
+          <option value="size-asc">Smallest first</option>
+        </select>
+        <button id="gridBtn" class="icon-btn active" title="Grid view">▦</button>
+        <button id="listBtn" class="icon-btn" title="List view">☰</button>
+      </div>
+    </header>
+
+    <div id="configBanner" class="banner hidden">
+      ⚠️ Storage is not configured on the server yet (Telegram environment variables are missing).
+      You can browse the app, but uploads will fail until the owner finishes setup — see the README.
+    </div>
+    <div id="trashBar" class="banner hidden">
+      <span>Files in trash still count towards your storage.</span>
+      <button id="emptyTrashBtn" class="btn danger small">Empty trash</button>
+    </div>
+
+    <div id="dropZone" class="drop-zone">
+      <div id="uploadProgress" class="upload-progress hidden"></div>
+      <div id="fileGrid" class="file-grid"></div>
+      <div id="emptyState" class="empty hidden">
+        <div class="empty-icon">☁️</div>
+        <h2 id="emptyTitle">No files here yet</h2>
+        <p id="emptyText" class="muted">Drag &amp; drop files anywhere, or tap “Upload files”.</p>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- ===== Preview modal ===== -->
+<div id="previewModal" class="modal hidden">
+  <div class="modal-card wide">
+    <div class="modal-head">
+      <strong id="previewTitle"></strong>
+      <button class="icon-btn" data-close="previewModal">✕</button>
+    </div>
+    <div id="previewBody" class="preview-body"></div>
+    <div class="modal-actions">
+      <a id="previewDownload" class="btn primary" href="#">⬇ Download</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Share modal ===== -->
+<div id="shareModal" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-head"><strong>Share link</strong>
+      <button class="icon-btn" data-close="shareModal">✕</button></div>
+    <p class="muted">Anyone with this link can download the file. Revoke it any time.</p>
+    <div class="share-row">
+      <input id="shareUrl" type="text" readonly>
+      <button id="copyShareBtn" class="btn primary">Copy</button>
+    </div>
+    <div class="modal-actions">
+      <button id="revokeShareBtn" class="btn danger">Revoke link</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Prompt modal (rename / folder / move) ===== -->
+<div id="promptModal" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-head"><strong id="promptTitle"></strong>
+      <button class="icon-btn" data-close="promptModal">✕</button></div>
+    <div id="promptBody"></div>
+    <div class="modal-actions">
+      <button class="btn" data-close="promptModal">Cancel</button>
+      <button id="promptOk" class="btn primary">Save</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/app.js"></script>
+</body>
+</html>
