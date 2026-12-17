@@ -1,78 +1,191 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cloudin55 — Your personal cloud</title>
+<meta name="description" content="Cloudin55 — upload, organise, preview and share files of any type and size, from any device.">
 <link rel="stylesheet" href="/styles.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M20 44a9 9 0 1 1 1.6-17.8A12 12 0 0 1 45 30a8 8 0 0 1-1 14z' fill='white'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    var saved = localStorage.getItem('cloudin55_theme');
+    var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.dataset.theme = theme;
+  })();
+</script>
 </head>
 <body>
 
+<!-- SVG icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98 6 6 0 0 0-11.7 1.1A4 4 0 0 0 7 19z"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0 4-4m-4 4-4-4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3"/></symbol>
+    <symbol id="i-audio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></symbol>
+    <symbol id="i-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></symbol>
+    <symbol id="i-restore" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4m0 4h.01"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></symbol>
+  </defs>
+</svg>
+
 <!-- ===== Auth screen ===== -->
 <section id="authScreen" class="auth-screen">
-  <div class="auth-card">
-    <div class="logo">☁️ <span>Cloudin55</span></div>
-    <p class="tagline">Your files, safely stored in the cloud. Upload, organise, preview and share — from any device.</p>
-    <div class="auth-tabs">
-      <button id="tabLogin" class="auth-tab active" type="button">Log in</button>
-      <button id="tabSignup" class="auth-tab" type="button">Sign up</button>
+  <div class="auth-hero">
+    <div class="brand brand-light">
+      <span class="brand-mark"><svg><use href="#i-cloud"/></svg></span>
+      <span class="brand-name">Cloudin<em>55</em></span>
     </div>
-    <form id="authForm">
-      <label id="nameField" class="hidden">Name
-        <input id="authName" type="text" autocomplete="name" placeholder="Your name">
-      </label>
-      <label>Email
-        <input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com">
-      </label>
-      <label>Password
-        <input id="authPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters">
-      </label>
-      <p id="authError" class="error hidden"></p>
-      <button id="authSubmit" class="btn primary big" type="submit">Log in</button>
-    </form>
-    <p class="auth-note">Files up to 50 MB each (Telegram Bot API limit).</p>
+    <h1>Your files,<br>beautifully in the cloud.</h1>
+    <p class="hero-sub">Upload files of any type and any size. Big videos and archives are
+      split into smart chunks behind the scenes and stream back as one seamless file.</p>
+    <ul class="hero-features">
+      <li><span class="hf-icon"><svg><use href="#i-layers"/></svg></span>
+        <div><strong>Large files, no problem</strong><span>Chunked uploads with progress, speed and resume-safe retries.</span></div></li>
+      <li><span class="hf-icon"><svg><use href="#i-play"/></svg></span>
+        <div><strong>Instant preview &amp; streaming</strong><span>Watch video, listen to audio and view documents in the browser.</span></div></li>
+      <li><span class="hf-icon"><svg><use href="#i-shield"/></svg></span>
+        <div><strong>Private by default</strong><span>Your account, your files. Share only what you choose, revoke any time.</span></div></li>
+    </ul>
+    <div class="hero-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+  </div>
+
+  <div class="auth-panel">
+    <button id="authThemeBtn" class="icon-btn auth-theme" type="button" aria-label="Toggle dark / light theme">
+      <svg class="icon-sun"><use href="#i-sun"/></svg><svg class="icon-moon"><use href="#i-moon"/></svg>
+    </button>
+    <div class="auth-card">
+      <div class="brand brand-mobile">
+        <span class="brand-mark"><svg><use href="#i-cloud"/></svg></span>
+        <span class="brand-name">Cloudin<em>55</em></span>
+      </div>
+      <h2 id="authTitle">Welcome back</h2>
+      <p class="auth-sub" id="authSub">Log in to access your cloud storage.</p>
+      <div class="auth-tabs" role="tablist" aria-label="Authentication">
+        <button id="tabLogin" class="auth-tab active" type="button" role="tab" aria-selected="true">Log in</button>
+        <button id="tabSignup" class="auth-tab" type="button" role="tab" aria-selected="false">Sign up</button>
+        <span class="auth-tab-indicator" aria-hidden="true"></span>
+      </div>
+      <form id="authForm" novalidate>
+        <label id="nameField" class="field hidden"><span>Name</span>
+          <input id="authName" type="text" autocomplete="name" placeholder="Your name">
+        </label>
+        <label class="field"><span>Email</span>
+          <input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com">
+        </label>
+        <label class="field"><span>Password</span>
+          <input id="authPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters">
+        </label>
+        <p id="authError" class="form-error hidden" role="alert"></p>
+        <button id="authSubmit" class="btn btn-primary btn-lg btn-block" type="submit">
+          <span id="authSubmitText">Log in</span>
+        </button>
+      </form>
+      <p class="auth-note">
+        <svg><use href="#i-zap"/></svg>
+        Any file type, any size — large files upload in chunks automatically.
+      </p>
+    </div>
   </div>
 </section>
 
 <!-- ===== App screen ===== -->
 <section id="appScreen" class="app hidden">
-  <aside class="sidebar">
-    <div class="logo">☁️ <span>Cloudin55</span></div>
-    <button id="uploadBtn" class="btn primary big">⬆ Upload files</button>
-    <input id="fileInput" type="file" multiple hidden>
-    <nav class="nav">
-      <button class="nav-item active" data-view="all">🗂️ All files</button>
-      <button class="nav-item" data-view="images">🖼️ Images</button>
-      <button class="nav-item" data-view="videos">🎬 Videos</button>
-      <button class="nav-item" data-view="audio">🎵 Audio</button>
-      <button class="nav-item" data-view="documents">📄 Documents</button>
-      <button class="nav-item" data-view="trash">🗑️ Trash</button>
+  <aside class="sidebar" aria-label="Sidebar">
+    <div class="brand">
+      <span class="brand-mark"><svg><use href="#i-cloud"/></svg></span>
+      <span class="brand-name">Cloudin<em>55</em></span>
+    </div>
+    <button id="uploadBtn" class="btn btn-primary btn-lg btn-block">
+      <svg><use href="#i-upload"/></svg> Upload files
+    </button>
+    <input id="fileInput" type="file" multiple hidden aria-label="Choose files to upload">
+    <p class="upload-hint">Drag &amp; drop or paste files anywhere</p>
+
+    <nav class="nav" aria-label="Views">
+      <button class="nav-item active" data-view="all"><svg><use href="#i-grid"/></svg>All files</button>
+      <button class="nav-item" data-view="images"><svg><use href="#i-image"/></svg>Images</button>
+      <button class="nav-item" data-view="videos"><svg><use href="#i-video"/></svg>Videos</button>
+      <button class="nav-item" data-view="audio"><svg><use href="#i-audio"/></svg>Audio</button>
+      <button class="nav-item" data-view="documents"><svg><use href="#i-doc"/></svg>Documents</button>
+      <button class="nav-item" data-view="trash"><svg><use href="#i-trash"/></svg>Trash
+        <span id="trashBadge" class="nav-badge hidden"></span></button>
     </nav>
+
     <div class="folders-head">
       <span>Folders</span>
-      <button id="newFolderBtn" class="icon-btn" title="New folder">＋</button>
+      <button id="newFolderBtn" class="icon-btn icon-btn-sm" type="button" title="New folder" aria-label="New folder">
+        <svg><use href="#i-plus"/></svg></button>
     </div>
     <div id="folderList" class="folder-list"></div>
-    <div class="storage-box">
-      <div class="storage-label"><span>Storage</span><span id="storageText">—</span></div>
-      <div class="storage-bar"><div id="storageFill"></div></div>
-      <p id="storageMeta" class="muted small"></p>
+
+    <div class="storage-card">
+      <div class="storage-ring-wrap">
+        <svg class="storage-ring" viewBox="0 0 84 84" aria-hidden="true">
+          <circle class="ring-track" cx="42" cy="42" r="36"/>
+          <circle id="storageRing" class="ring-fill" cx="42" cy="42" r="36"/>
+        </svg>
+        <div class="storage-ring-text"><strong id="storagePct">0%</strong><span>used</span></div>
+      </div>
+      <div class="storage-info">
+        <strong>Storage</strong>
+        <span id="storageText">—</span>
+        <span id="storageMeta" class="muted small"></span>
+      </div>
     </div>
+
     <div class="user-box">
-      <div class="avatar" id="userAvatar">?</div>
+      <div class="avatar" id="userAvatar" aria-hidden="true">?</div>
       <div class="user-meta"><strong id="userName"></strong><span id="userEmail" class="muted small"></span></div>
-      <button id="themeBtn" class="icon-btn" title="Toggle dark / light">🌙</button>
-      <button id="logoutBtn" class="icon-btn" title="Log out">⏻</button>
+      <button id="themeBtn" class="icon-btn" type="button" title="Toggle dark / light" aria-label="Toggle dark / light theme">
+        <svg class="icon-sun"><use href="#i-sun"/></svg><svg class="icon-moon"><use href="#i-moon"/></svg></button>
+      <button id="logoutBtn" class="icon-btn" type="button" title="Log out" aria-label="Log out">
+        <svg><use href="#i-logout"/></svg></button>
     </div>
   </aside>
 
   <main class="main">
     <header class="topbar">
-      <h1 id="viewTitle">All files</h1>
+      <div class="topbar-title">
+        <div class="brand brand-mobile-only">
+          <span class="brand-mark"><svg><use href="#i-cloud"/></svg></span>
+        </div>
+        <div>
+          <h1 id="viewTitle">All files</h1>
+          <p id="viewSubtitle" class="muted small"></p>
+        </div>
+      </div>
       <div class="topbar-actions">
-        <input id="searchInput" type="search" placeholder="🔍 Search files…">
-        <select id="sortSelect" title="Sort">
+        <label class="search-box">
+          <svg><use href="#i-search"/></svg>
+          <input id="searchInput" type="search" placeholder="Search files…" aria-label="Search files">
+        </label>
+        <select id="sortSelect" class="select" title="Sort files" aria-label="Sort files">
           <option value="date-desc">Newest first</option>
           <option value="date-asc">Oldest first</option>
           <option value="name-asc">Name A–Z</option>
@@ -80,76 +193,143 @@
           <option value="size-desc">Largest first</option>
           <option value="size-asc">Smallest first</option>
         </select>
-        <button id="gridBtn" class="icon-btn active" title="Grid view">▦</button>
-        <button id="listBtn" class="icon-btn" title="List view">☰</button>
+        <div class="segmented" role="group" aria-label="Layout">
+          <button id="gridBtn" class="segmented-btn active" type="button" title="Grid view" aria-label="Grid view">
+            <svg><use href="#i-grid"/></svg></button>
+          <button id="listBtn" class="segmented-btn" type="button" title="List view" aria-label="List view">
+            <svg><use href="#i-list"/></svg></button>
+        </div>
+        <button id="mobileUploadBtn" class="btn btn-primary mobile-only" type="button">
+          <svg><use href="#i-upload"/></svg> Upload</button>
+        <button id="mobileThemeBtn" class="icon-btn mobile-only" type="button" aria-label="Toggle dark / light theme">
+          <svg class="icon-sun"><use href="#i-sun"/></svg><svg class="icon-moon"><use href="#i-moon"/></svg></button>
       </div>
     </header>
 
-    <div id="configBanner" class="banner hidden">
-      ⚠️ Storage is not configured on the server yet (Telegram environment variables are missing).
-      You can browse the app, but uploads will fail until the owner finishes setup — see the README.
+    <section class="stat-row" aria-label="Storage statistics">
+      <article class="stat-card">
+        <span class="stat-icon tone-indigo"><svg><use href="#i-file"/></svg></span>
+        <div><strong id="statFiles">—</strong><span>Files</span></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon tone-cyan"><svg><use href="#i-folder"/></svg></span>
+        <div><strong id="statFolders">—</strong><span>Folders</span></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon tone-violet"><svg><use href="#i-cloud"/></svg></span>
+        <div><strong id="statUsed">—</strong><span>Storage used</span></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon tone-rose"><svg><use href="#i-trash"/></svg></span>
+        <div><strong id="statTrash">—</strong><span>In trash</span></div>
+      </article>
+    </section>
+
+    <div id="configBanner" class="banner banner-warn hidden" role="alert">
+      <svg><use href="#i-alert"/></svg>
+      <span>Storage is not configured on the server yet (Telegram environment variables are missing).
+        You can browse the app, but uploads will fail until the owner finishes setup — see the README.</span>
     </div>
     <div id="trashBar" class="banner hidden">
       <span>Files in trash still count towards your storage.</span>
-      <button id="emptyTrashBtn" class="btn danger small">Empty trash</button>
+      <button id="emptyTrashBtn" class="btn btn-danger btn-sm" type="button">Empty trash</button>
     </div>
 
-    <div id="dropZone" class="drop-zone">
-      <div id="uploadProgress" class="upload-progress hidden"></div>
+    <div id="fileArea" class="file-area">
+      <div id="skeletonGrid" class="file-grid hidden" aria-hidden="true"></div>
       <div id="fileGrid" class="file-grid"></div>
       <div id="emptyState" class="empty hidden">
-        <div class="empty-icon">☁️</div>
+        <div class="empty-art"><svg><use href="#i-cloud"/></svg></div>
         <h2 id="emptyTitle">No files here yet</h2>
-        <p id="emptyText" class="muted">Drag &amp; drop files anywhere, or tap “Upload files”.</p>
+        <p id="emptyText" class="muted">Drag &amp; drop files anywhere, paste them, or tap “Upload files”.</p>
+        <button id="emptyUploadBtn" class="btn btn-primary" type="button">
+          <svg><use href="#i-upload"/></svg> Upload files</button>
       </div>
     </div>
   </main>
+
+  <nav class="bottom-nav" aria-label="Mobile views">
+    <button class="bottom-item active" data-view="all"><svg><use href="#i-grid"/></svg><span>Files</span></button>
+    <button class="bottom-item" data-view="images"><svg><use href="#i-image"/></svg><span>Images</span></button>
+    <button class="bottom-item" data-view="videos"><svg><use href="#i-video"/></svg><span>Videos</span></button>
+    <button class="bottom-item" data-view="documents"><svg><use href="#i-doc"/></svg><span>Docs</span></button>
+    <button class="bottom-item" data-view="trash"><svg><use href="#i-trash"/></svg><span>Trash</span></button>
+  </nav>
 </section>
 
-<!-- ===== Preview modal ===== -->
-<div id="previewModal" class="modal hidden">
-  <div class="modal-card wide">
+<div id="dropOverlay" class="drop-overlay hidden" aria-hidden="true">
+  <div class="drop-overlay-card">
+    <svg><use href="#i-upload"/></svg>
+    <strong>Drop files to upload</strong>
+    <span>Any type, any size — large files upload in chunks</span>
+  </div>
+</div>
+
+<!-- Upload queue -->
+<section id="uploadPanel" class="upload-panel hidden" aria-label="Uploads">
+  <header class="upload-panel-head">
+    <strong id="uploadPanelTitle">Uploads</strong>
+    <div>
+      <button id="clearUploadsBtn" class="btn btn-ghost btn-sm" type="button">Clear finished</button>
+      <button id="collapseUploadsBtn" class="icon-btn icon-btn-sm" type="button" aria-label="Collapse uploads">
+        <svg><use href="#i-x"/></svg></button>
+    </div>
+  </header>
+  <div id="uploadList" class="upload-list"></div>
+</section>
+
+<!-- Preview modal -->
+<div id="previewModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+  <div class="modal-card modal-wide">
     <div class="modal-head">
-      <strong id="previewTitle"></strong>
-      <button class="icon-btn" data-close="previewModal">✕</button>
+      <div class="modal-title-wrap">
+        <strong id="previewTitle"></strong>
+        <span id="previewMeta" class="muted small"></span>
+      </div>
+      <button class="icon-btn" data-close="previewModal" type="button" aria-label="Close preview">
+        <svg><use href="#i-x"/></svg></button>
     </div>
     <div id="previewBody" class="preview-body"></div>
     <div class="modal-actions">
-      <a id="previewDownload" class="btn primary" href="#">⬇ Download</a>
+      <button id="previewShare" class="btn" type="button"><svg><use href="#i-share"/></svg> Share</button>
+      <a id="previewDownload" class="btn btn-primary" href="#"><svg><use href="#i-download"/></svg> Download</a>
     </div>
   </div>
 </div>
 
-<!-- ===== Share modal ===== -->
-<div id="shareModal" class="modal hidden">
+<!-- Share modal -->
+<div id="shareModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Share link">
   <div class="modal-card">
     <div class="modal-head"><strong>Share link</strong>
-      <button class="icon-btn" data-close="shareModal">✕</button></div>
-    <p class="muted">Anyone with this link can download the file. Revoke it any time.</p>
+      <button class="icon-btn" data-close="shareModal" type="button" aria-label="Close">
+        <svg><use href="#i-x"/></svg></button></div>
+    <p class="muted">Anyone with this link can download the full file. Revoke it any time.</p>
     <div class="share-row">
-      <input id="shareUrl" type="text" readonly>
-      <button id="copyShareBtn" class="btn primary">Copy</button>
+      <input id="shareUrl" type="text" readonly aria-label="Share URL">
+      <button id="copyShareBtn" class="btn btn-primary" type="button">Copy</button>
     </div>
     <div class="modal-actions">
-      <button id="revokeShareBtn" class="btn danger">Revoke link</button>
+      <button id="revokeShareBtn" class="btn btn-danger" type="button">Revoke link</button>
     </div>
   </div>
 </div>
 
-<!-- ===== Prompt modal (rename / folder / move) ===== -->
-<div id="promptModal" class="modal hidden">
+<!-- Prompt modal -->
+<div id="promptModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="promptTitle">
   <div class="modal-card">
     <div class="modal-head"><strong id="promptTitle"></strong>
-      <button class="icon-btn" data-close="promptModal">✕</button></div>
+      <button class="icon-btn" data-close="promptModal" type="button" aria-label="Close">
+        <svg><use href="#i-x"/></svg></button></div>
     <div id="promptBody"></div>
     <div class="modal-actions">
-      <button class="btn" data-close="promptModal">Cancel</button>
-      <button id="promptOk" class="btn primary">Save</button>
+      <button class="btn" data-close="promptModal" type="button">Cancel</button>
+      <button id="promptOk" class="btn btn-primary" type="button">Save</button>
     </div>
   </div>
 </div>
 
-<div id="toast" class="toast hidden"></div>
+<div id="contextMenu" class="context-menu hidden" role="menu"></div>
+<div id="toastStack" class="toast-stack" aria-live="polite"></div>
 <script src="/app.js"></script>
 </body>
 </html>
